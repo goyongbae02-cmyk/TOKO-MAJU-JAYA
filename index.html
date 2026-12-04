@@ -5,7 +5,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Telapak — Toko Sepatu Online</title>
 <meta name="description" content="Beli sneakers, sepatu formal, dan sandal. Pilih ukuran, masukkan keranjang, bayar mudah.">
-<link rel="stylesheet" href="css/style.css">
+<style>
+:root{--bg:#F2F5FA;--surface:#fff;--ink:#14213D;--muted:#5B6781;--accent:#2F5BFF;--accent-ink:#fff;--tag:#FFD23F;--tag-ink:#14213D;--line:#D9DFEA;--bad:#C0392B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1626;--surface:#18223A;--ink:#EEF2FB;--muted:#9AA7C4;--accent:#6F8DFF;--accent-ink:#0F1626;--line:#2A3657;--bad:#FF8A7A;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.03em}
+.cartbtn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:9px 18px;font-weight:700}
+.hero{padding:24px 0 36px}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:800;max-width:16ch}
+.hero p{color:var(--muted);margin:12px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:22px}
+.bar h2{font-size:30px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+.tools input{width:200px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 16px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{background:color-mix(in srgb,var(--c) 22%,var(--surface));padding:22px 18px;position:relative}
+.pic svg{width:100%;display:block}
+.tag{position:absolute;top:12px;left:12px;background:var(--tag);color:var(--tag-ink);font-weight:700;font-size:13px;padding:2px 10px;border-radius:6px}
+.info{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{font-size:20px}
+.info small{color:var(--muted)}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.size{min-width:40px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 8px;font-size:14px}
+.size[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.size:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.stock{font-size:13px;color:var(--muted);min-height:20px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.price{font-weight:700}
+.price s{color:var(--muted);font-weight:400;font-size:13px;margin-right:6px}
+.add,.cta{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:9px 16px;font-weight:700;text-decoration:none;text-align:center;display:block}
+.add{display:inline-block}
+.cta{width:100%;padding:13px}
+.cta.alt{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:8px}
+.empty{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 40px;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(390px,100%);background:var(--surface);border-left:1px solid var(--line);padding:20px;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;z-index:20}
+.drawer.open{transform:none}
+.drawer header{padding:0 0 12px}
+.drawer h2{font-size:24px}
+.items{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:14px 0}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:24px;width:min(480px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(10,15,30,.6)}
+dialog h2{font-size:24px;margin-bottom:14px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+.pay{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:400}
+.pay input{width:auto}
+.sum{border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+.sum div{display:flex;justify-content:space-between}
+.sum .big{font-weight:800;font-size:19px}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+.box{background:var(--bg);border-radius:12px;padding:14px;margin:12px 0}
+@media (prefers-reduced-motion:reduce){.drawer,.toast{transition:none}}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -52,7 +122,193 @@
   <div id="coBody"></div>
 </dialog>
 
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
+<script>
+// ====== EDIT FILE INI UNTUK MENGUBAH TOKO & PRODUK ======
+const STORE = {
+  name: "Telapak",
+  whatsapp: "6281234567890",        // nomor WhatsApp admin (format 62..., tanpa + atau 0)
+  freeShippingMin: 500000,          // gratis ongkir di atas nominal ini
+  shippingFee: 20000,
+  payments: {
+    transfer: { label: "Transfer Bank", info: "Transfer ke BCA 1234567890 a.n. Telapak Sepatu." },
+    qris:     { label: "QRIS",          info: "Scan QRIS toko yang kami kirim lewat WhatsApp." },
+    ewallet:  { label: "E-Wallet (DANA/OVO/GoPay)", info: "Bayar ke 0812-3456-7890 a.n. Telapak Sepatu." },
+    cod:      { label: "Bayar di Tempat (COD)",     info: "Siapkan uang pas saat kurir tiba." }
+  }
+};
+
+// type: sneaker | formal | sandal. sizes: { ukuran: stok }
+const PRODUCTS = [
+  { id: 1, name: "Lari Pagi",      cat: "Sneakers", type: "sneaker", u: "#2F5BFF", s: "#14213D", price: 459000, oldPrice: 549000, sizes: { 39: 5, 40: 3, 41: 4, 42: 2, 43: 0, 44: 1 } },
+  { id: 2, name: "Kota Putih",     cat: "Sneakers", type: "sneaker", u: "#F4F4F4", s: "#9AA7C4", price: 389000, sizes: { 38: 2, 39: 6, 40: 6, 41: 3, 42: 3, 43: 2 } },
+  { id: 3, name: "Senja Hitam",    cat: "Sneakers", type: "sneaker", u: "#252B3A", s: "#E94F37", price: 429000, sizes: { 40: 4, 41: 4, 42: 4, 43: 3, 44: 2, 45: 1 } },
+  { id: 4, name: "Pantofel Kerja", cat: "Formal",   type: "formal",  u: "#4A2F23", s: "#1E1410", price: 599000, sizes: { 40: 2, 41: 3, 42: 3, 43: 2, 44: 0 } },
+  { id: 5, name: "Oxford Klasik",  cat: "Formal",   type: "formal",  u: "#1B1B1F", s: "#0B0B0D", price: 649000, oldPrice: 729000, sizes: { 40: 1, 41: 2, 42: 2, 43: 1 } },
+  { id: 6, name: "Sandal Pantai",  cat: "Sandal",   type: "sandal",  u: "#F28C28", s: "#14213D", price: 149000, sizes: { 36: 5, 37: 5, 38: 4, 39: 4, 40: 3, 41: 3, 42: 2 } },
+  { id: 7, name: "Sandal Santai",  cat: "Sandal",   type: "sandal",  u: "#2E9C7C", s: "#E8E2D0", price: 169000, sizes: { 36: 2, 37: 3, 38: 3, 39: 3, 40: 4, 41: 2 } }
+];
+
+</script>
+<script>
+/* Telapak — logika toko: daftar produk, ukuran, keranjang, checkout.
+   Data keranjang & stok terjual disimpan di localStorage browser. */
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var rp = function (n) { return "Rp" + Number(n).toLocaleString("id-ID"); };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  var cart = load("telapak_cart", []);      // [{id,size,qty}]
+  var sold = load("telapak_sold", {});      // {"id-size": jumlahTerjual}
+  var sel = {};                             // ukuran terpilih per produk
+  var cat = "Semua", q = "";
+
+  var byId = function (id) { return PRODUCTS.filter(function (p) { return p.id === Number(id); })[0]; };
+  var avail = function (p, size) { return p.sizes[size] - (sold[p.id + "-" + size] || 0); };
+  var inCart = function (id, size) {
+    var it = cart.filter(function (c) { return c.id === id && c.size === size; })[0];
+    return it ? it.qty : 0;
+  };
+
+  function toast(msg) {
+    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- Daftar produk ---------- */
+  function drawChips() {
+    var cats = ["Semua"].concat(PRODUCTS.map(function (p) { return p.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+    $("#chips").innerHTML = cats.map(function (c) {
+      return '<button class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + "</button>";
+    }).join("");
+  }
+
+  function drawGrid() {
+    var list = PRODUCTS.filter(function (p) {
+      return (cat === "Semua" || p.cat === cat) && p.name.toLowerCase().indexOf(q) > -1;
+    });
+    if (!list.length) { $("#grid").innerHTML = '<p class="empty">Sepatu tidak ditemukan. Coba kata kunci atau kategori lain.</p>'; return; }
+    $("#grid").innerHTML = list.map(function (p) {
+      var sizes = Object.keys(p.sizes).map(function (s) {
+        var a = avail(p, s);
+        return '<button class="size" data-size="' + s + '" data-pid="' + p.id + '" aria-pressed="' + (sel[p.id] === s) + '"' + (a <= 0 ? " disabled" : "") + ' aria-label="Ukuran ' + s + (a <= 0 ? ", habis" : "") + '">' + s + "</button>";
+      }).join("");
+      var stockTxt = sel[p.id] ? "Stok ukuran " + sel[p.id] + ": " + avail(p, sel[p.id]) + " pasang" : "Pilih ukuran";
+      return '<article class="card"><div class="pic" style="--c:' + p.u + '">' + (p.oldPrice ? '<span class="tag">Diskon</span>' : "") +
+        '<svg viewBox="0 0 200 100" role="img" aria-label="' + esc(p.name) + '" style="--u:' + p.u + ";--s:" + p.s + '"><use href="#' + p.type + '"/></svg></div>' +
+        '<div class="info"><h3>' + esc(p.name) + "</h3><small>" + esc(p.cat) + '</small><div class="sizes">' + sizes + "</div>" +
+        '<div class="stock">' + stockTxt + '</div><div class="row"><span class="price">' + (p.oldPrice ? "<s>" + rp(p.oldPrice) + "</s>" : "") + rp(p.price) +
+        '</span><button class="add" data-add="' + p.id + '">Tambah</button></div></div></article>';
+    }).join("");
+  }
+
+  /* ---------- Keranjang ---------- */
+  function subtotal() { return cart.reduce(function (s, c) { return s + byId(c.id).price * c.qty; }, 0); }
+  function shipping(sub) { return sub === 0 || sub >= STORE.freeShippingMin ? 0 : STORE.shippingFee; }
+
+  function drawCart() {
+    save("telapak_cart", cart);
+    $("#count").textContent = cart.reduce(function (n, c) { return n + c.qty; }, 0);
+    $("#subtotal").textContent = rp(subtotal());
+    $("#items").innerHTML = cart.length ? cart.map(function (c, i) {
+      var p = byId(c.id);
+      return '<div class="item"><div><strong>' + esc(p.name) + "</strong><br><small>Ukuran " + c.size + " · " + rp(p.price) +
+        '</small></div><div class="qty"><button data-dec="' + i + '" aria-label="Kurangi">−</button><span>' + c.qty +
+        '</span><button data-inc="' + i + '" aria-label="Tambah">+</button></div></div>';
+    }).join("") : '<p class="empty">Keranjang masih kosong. Pilih sepatu dan ukurannya.</p>';
+    $("#checkoutBtn").disabled = !cart.length;
+  }
+
+  function toggleCart(open) {
+    $("#drawer").classList.toggle("open", open);
+    $("#drawer").setAttribute("aria-hidden", String(!open));
+  }
+
+  function addToCart(id) {
+    var p = byId(id), size = sel[id];
+    if (!size) { toast("Pilih ukuran dulu"); return; }
+    if (inCart(p.id, size) >= avail(p, size)) { toast("Stok ukuran " + size + " tidak cukup"); return; }
+    var it = cart.filter(function (c) { return c.id === p.id && c.size === size; })[0];
+    if (it) it.qty++; else cart.push({ id: p.id, size: size, qty: 1 });
+    drawCart(); toast(p.name + " (" + size + ") masuk keranjang");
+  }
+
+  /* ---------- Checkout & pembayaran ---------- */
+  function openCheckout() {
+    var sub = subtotal(), ship = shipping(sub);
+    var pays = Object.keys(STORE.payments).map(function (k, i) {
+      return '<label class="pay"><input type="radio" name="pay" value="' + k + '"' + (i === 0 ? " checked" : "") + "> " + esc(STORE.payments[k].label) + "</label>";
+    }).join("");
+    $("#coBody").innerHTML = '<h2 id="coTitle">Pembayaran</h2><form id="coForm" novalidate>' +
+      '<label for="nm">Nama penerima</label><input id="nm" required autocomplete="name">' +
+      '<label for="hp">Nomor HP / WhatsApp</label><input id="hp" required inputmode="tel" autocomplete="tel" placeholder="08123456789">' +
+      '<label for="ad">Alamat lengkap</label><textarea id="ad" rows="3" required autocomplete="street-address"></textarea>' +
+      "<label>Metode pembayaran</label>" + pays +
+      '<div class="sum"><div><span>Subtotal</span><span>' + rp(sub) + "</span></div><div><span>Ongkir</span><span>" + (ship ? rp(ship) : "Gratis") +
+      '</span></div><div class="big"><span>Total</span><span>' + rp(sub + ship) + '</span></div></div>' +
+      '<p class="err" id="err" role="alert"></p><button class="cta" type="submit">Buat pesanan</button>' +
+      '<button class="cta alt" type="button" id="coCancel">Batal</button></form>';
+    $("#co").showModal();
+  }
+
+  function submitOrder(e) {
+    e.preventDefault();
+    var nm = $("#nm").value.trim(), hp = $("#hp").value.replace(/[\s-]/g, ""), ad = $("#ad").value.trim();
+    var err = $("#err");
+    if (!nm || !ad) { err.textContent = "Nama dan alamat wajib diisi."; return; }
+    if (!/^(\+62|62|0)8\d{7,12}$/.test(hp)) { err.textContent = "Nomor HP tidak valid. Contoh: 08123456789."; return; }
+    for (var i = 0; i < cart.length; i++) {
+      var c = cart[i], p = byId(c.id);
+      if (c.qty > avail(p, c.size)) { err.textContent = "Stok " + p.name + " ukuran " + c.size + " berubah. Kurangi jumlahnya."; return; }
+    }
+    var method = $("input[name=pay]:checked").value;
+    var sub = subtotal(), ship = shipping(sub), total = sub + ship;
+    var code = "TLP-" + Date.now().toString(36).toUpperCase();
+    var lines = cart.map(function (c) { var p = byId(c.id); return "- " + p.name + " (ukuran " + c.size + ") x" + c.qty + " = " + rp(p.price * c.qty); });
+    cart.forEach(function (c) { var k = c.id + "-" + c.size; sold[k] = (sold[k] || 0) + c.qty; });
+    save("telapak_sold", sold);
+    var msg = "Halo " + STORE.name + ", saya sudah membuat pesanan " + code + ":\n" + lines.join("\n") + "\nOngkir: " + (ship ? rp(ship) : "Gratis") +
+      "\nTotal: " + rp(total) + "\nPembayaran: " + STORE.payments[method].label + "\nPenerima: " + nm + " (" + hp + ")\nAlamat: " + ad;
+    cart = []; drawCart(); drawGrid(); toggleCart(false);
+    $("#coBody").innerHTML = '<h2 id="coTitle">Pesanan dibuat</h2><p>Kode pesanan: <strong>' + esc(code) + '</strong></p>' +
+      '<div class="box"><strong>Total bayar: ' + rp(total) + "</strong><br>" + esc(STORE.payments[method].info) + "</div>" +
+      "<p>Kirim bukti pembayaran lewat WhatsApp supaya pesanan segera diproses.</p>" +
+      '<a class="cta" target="_blank" rel="noopener" href="https://wa.me/' + STORE.whatsapp + "?text=" + encodeURIComponent(msg) + '">Konfirmasi lewat WhatsApp</a>' +
+      '<button class="cta alt" type="button" id="coCancel">Tutup</button>';
+  }
+
+  /* ---------- Event ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target, d = t.dataset;
+    if (d.cat) { cat = d.cat; drawChips(); drawGrid(); }
+    if (d.size) { sel[d.pid] = d.size; drawGrid(); }
+    if (d.add) addToCart(d.add);
+    if (d.inc !== undefined) {
+      var c = cart[d.inc], p = byId(c.id);
+      if (c.qty < avail(p, c.size)) c.qty++; else toast("Stok habis");
+      drawCart();
+    }
+    if (d.dec !== undefined) { if (--cart[d.dec].qty <= 0) cart.splice(d.dec, 1); drawCart(); }
+    if (t.id === "coCancel") $("#co").close();
+  });
+  document.addEventListener("submit", function (e) { if (e.target.id === "coForm") submitOrder(e); });
+  $("#openCart").onclick = function () { toggleCart(true); };
+  $("#closeCart").onclick = function () { toggleCart(false); };
+  $("#checkoutBtn").onclick = openCheckout;
+  $("#search").addEventListener("input", function (e) { q = e.target.value.trim().toLowerCase(); drawGrid(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") toggleCart(false); });
+
+  // buang item keranjang yang stoknya sudah tidak ada
+  cart = cart.filter(function (c) { var p = byId(c.id); return p && p.sizes[c.size] !== undefined && avail(p, c.size) > 0; });
+  drawChips(); drawGrid(); drawCart();
+})();
+
+</script>
 </body>
 </html>
