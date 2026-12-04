@@ -1,0 +1,147 @@
+{
+  "store": {
+    "name": "Telapak",
+    "whatsapp": "6281234567890",
+    "freeShippingMin": 500000,
+    "shippingFee": 20000,
+    "payments": {
+      "transfer": {
+        "label": "Transfer Bank",
+        "info": "Transfer ke BCA 1234567890 a.n. Telapak Sepatu."
+      },
+      "qris": {
+        "label": "QRIS",
+        "info": "Scan QRIS toko yang kami kirim lewat WhatsApp."
+      },
+      "ewallet": {
+        "label": "E-Wallet (DANA/OVO/GoPay)",
+        "info": "Bayar ke 0812-3456-7890 a.n. Telapak Sepatu."
+      },
+      "cod": {
+        "label": "Bayar di Tempat (COD)",
+        "info": "Siapkan uang pas saat kurir tiba."
+      }
+    }
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Lari Pagi",
+      "cat": "Sneakers",
+      "type": "sneaker",
+      "u": "#2F5BFF",
+      "s": "#14213D",
+      "price": 459000,
+      "oldPrice": 549000,
+      "sizes": {
+        "39": 5,
+        "40": 3,
+        "41": 4,
+        "42": 2,
+        "43": 0,
+        "44": 1
+      }
+    },
+    {
+      "id": 2,
+      "name": "Kota Putih",
+      "cat": "Sneakers",
+      "type": "sneaker",
+      "u": "#F4F4F4",
+      "s": "#9AA7C4",
+      "price": 389000,
+      "sizes": {
+        "38": 2,
+        "39": 6,
+        "40": 6,
+        "41": 3,
+        "42": 3,
+        "43": 2
+      }
+    },
+    {
+      "id": 3,
+      "name": "Senja Hitam",
+      "cat": "Sneakers",
+      "type": "sneaker",
+      "u": "#252B3A",
+      "s": "#E94F37",
+      "price": 429000,
+      "sizes": {
+        "40": 4,
+        "41": 4,
+        "42": 4,
+        "43": 3,
+        "44": 2,
+        "45": 1
+      }
+    },
+    {
+      "id": 4,
+      "name": "Pantofel Kerja",
+      "cat": "Formal",
+      "type": "formal",
+      "u": "#4A2F23",
+      "s": "#1E1410",
+      "price": 599000,
+      "sizes": {
+        "40": 2,
+        "41": 3,
+        "42": 3,
+        "43": 2,
+        "44": 0
+      }
+    },
+    {
+      "id": 5,
+      "name": "Oxford Klasik",
+      "cat": "Formal",
+      "type": "formal",
+      "u": "#1B1B1F",
+      "s": "#0B0B0D",
+      "price": 649000,
+      "oldPrice": 729000,
+      "sizes": {
+        "40": 1,
+        "41": 2,
+        "42": 2,
+        "43": 1
+      }
+    },
+    {
+      "id": 6,
+      "name": "Sandal Pantai",
+      "cat": "Sandal",
+      "type": "sandal",
+      "u": "#F28C28",
+      "s": "#14213D",
+      "price": 149000,
+      "sizes": {
+        "36": 5,
+        "37": 5,
+        "38": 4,
+        "39": 4,
+        "40": 3,
+        "41": 3,
+        "42": 2
+      }
+    },
+    {
+      "id": 7,
+      "name": "Sandal Santai",
+      "cat": "Sandal",
+      "type": "sandal",
+      "u": "#2E9C7C",
+      "s": "#E8E2D0",
+      "price": 169000,
+      "sizes": {
+        "36": 2,
+        "37": 3,
+        "38": 3,
+        "39": 3,
+        "40": 4,
+        "41": 2
+      }
+    }
+  ]
+}

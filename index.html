@@ -33,6 +33,7 @@ input,select,textarea{background:var(--surface);border:1px solid var(--line);bor
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .pic{background:color-mix(in srgb,var(--c) 22%,var(--surface));padding:22px 18px;position:relative}
 .pic svg{width:100%;display:block}
+.pic img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .tag{position:absolute;top:12px;left:12px;background:var(--tag);color:var(--tag-ink);font-weight:700;font-size:13px;padding:2px 10px;border-radius:6px}
 .info{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .info h3{font-size:20px}
@@ -123,36 +124,9 @@ label{display:block;font-weight:500;margin:12px 0 4px}
 </dialog>
 
 <script>
-// ====== EDIT FILE INI UNTUK MENGUBAH TOKO & PRODUK ======
-const STORE = {
-  name: "Telapak",
-  whatsapp: "6281234567890",        // nomor WhatsApp admin (format 62..., tanpa + atau 0)
-  freeShippingMin: 500000,          // gratis ongkir di atas nominal ini
-  shippingFee: 20000,
-  payments: {
-    transfer: { label: "Transfer Bank", info: "Transfer ke BCA 1234567890 a.n. Telapak Sepatu." },
-    qris:     { label: "QRIS",          info: "Scan QRIS toko yang kami kirim lewat WhatsApp." },
-    ewallet:  { label: "E-Wallet (DANA/OVO/GoPay)", info: "Bayar ke 0812-3456-7890 a.n. Telapak Sepatu." },
-    cod:      { label: "Bayar di Tempat (COD)",     info: "Siapkan uang pas saat kurir tiba." }
-  }
-};
-
-// type: sneaker | formal | sandal. sizes: { ukuran: stok }
-const PRODUCTS = [
-  { id: 1, name: "Lari Pagi",      cat: "Sneakers", type: "sneaker", u: "#2F5BFF", s: "#14213D", price: 459000, oldPrice: 549000, sizes: { 39: 5, 40: 3, 41: 4, 42: 2, 43: 0, 44: 1 } },
-  { id: 2, name: "Kota Putih",     cat: "Sneakers", type: "sneaker", u: "#F4F4F4", s: "#9AA7C4", price: 389000, sizes: { 38: 2, 39: 6, 40: 6, 41: 3, 42: 3, 43: 2 } },
-  { id: 3, name: "Senja Hitam",    cat: "Sneakers", type: "sneaker", u: "#252B3A", s: "#E94F37", price: 429000, sizes: { 40: 4, 41: 4, 42: 4, 43: 3, 44: 2, 45: 1 } },
-  { id: 4, name: "Pantofel Kerja", cat: "Formal",   type: "formal",  u: "#4A2F23", s: "#1E1410", price: 599000, sizes: { 40: 2, 41: 3, 42: 3, 43: 2, 44: 0 } },
-  { id: 5, name: "Oxford Klasik",  cat: "Formal",   type: "formal",  u: "#1B1B1F", s: "#0B0B0D", price: 649000, oldPrice: 729000, sizes: { 40: 1, 41: 2, 42: 2, 43: 1 } },
-  { id: 6, name: "Sandal Pantai",  cat: "Sandal",   type: "sandal",  u: "#F28C28", s: "#14213D", price: 149000, sizes: { 36: 5, 37: 5, 38: 4, 39: 4, 40: 3, 41: 3, 42: 2 } },
-  { id: 7, name: "Sandal Santai",  cat: "Sandal",   type: "sandal",  u: "#2E9C7C", s: "#E8E2D0", price: 169000, sizes: { 36: 2, 37: 3, 38: 3, 39: 3, 40: 4, 41: 2 } }
-];
-
-</script>
-<script>
 /* Telapak — logika toko: daftar produk, ukuran, keranjang, checkout.
    Data keranjang & stok terjual disimpan di localStorage browser. */
-(function () {
+function start() {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
   var rp = function (n) { return "Rp" + Number(n).toLocaleString("id-ID"); };
@@ -165,7 +139,7 @@ const PRODUCTS = [
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   var cart = load("telapak_cart", []);      // [{id,size,qty}]
-  var sold = load("telapak_sold", {});      // {"id-size": jumlahTerjual}
+  var sold = {};      // {"id-size": jumlahTerjual}
   var sel = {};                             // ukuran terpilih per produk
   var cat = "Semua", q = "";
 
@@ -201,7 +175,7 @@ const PRODUCTS = [
       }).join("");
       var stockTxt = sel[p.id] ? "Stok ukuran " + sel[p.id] + ": " + avail(p, sel[p.id]) + " pasang" : "Pilih ukuran";
       return '<article class="card"><div class="pic" style="--c:' + p.u + '">' + (p.oldPrice ? '<span class="tag">Diskon</span>' : "") +
-        '<svg viewBox="0 0 200 100" role="img" aria-label="' + esc(p.name) + '" style="--u:' + p.u + ";--s:" + p.s + '"><use href="#' + p.type + '"/></svg></div>' +
+        (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<svg viewBox="0 0 200 100" role="img" aria-label="' + esc(p.name) + '" style="--u:' + p.u + ";--s:" + p.s + '"><use href="#' + p.type + '"/></svg>') + '</div>' +
         '<div class="info"><h3>' + esc(p.name) + "</h3><small>" + esc(p.cat) + '</small><div class="sizes">' + sizes + "</div>" +
         '<div class="stock">' + stockTxt + '</div><div class="row"><span class="price">' + (p.oldPrice ? "<s>" + rp(p.oldPrice) + "</s>" : "") + rp(p.price) +
         '</span><button class="add" data-add="' + p.id + '">Tambah</button></div></div></article>';
@@ -272,7 +246,6 @@ const PRODUCTS = [
     var code = "TLP-" + Date.now().toString(36).toUpperCase();
     var lines = cart.map(function (c) { var p = byId(c.id); return "- " + p.name + " (ukuran " + c.size + ") x" + c.qty + " = " + rp(p.price * c.qty); });
     cart.forEach(function (c) { var k = c.id + "-" + c.size; sold[k] = (sold[k] || 0) + c.qty; });
-    save("telapak_sold", sold);
     var msg = "Halo " + STORE.name + ", saya sudah membuat pesanan " + code + ":\n" + lines.join("\n") + "\nOngkir: " + (ship ? rp(ship) : "Gratis") +
       "\nTotal: " + rp(total) + "\nPembayaran: " + STORE.payments[method].label + "\nPenerima: " + nm + " (" + hp + ")\nAlamat: " + ad;
     cart = []; drawCart(); drawGrid(); toggleCart(false);
@@ -307,8 +280,14 @@ const PRODUCTS = [
   // buang item keranjang yang stoknya sudah tidak ada
   cart = cart.filter(function (c) { var p = byId(c.id); return p && p.sizes[c.size] !== undefined && avail(p, c.size) > 0; });
   drawChips(); drawGrid(); drawCart();
-})();
+}
 
+</script>
+<script>
+var STORE, PRODUCTS;
+fetch("products.json?v=" + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+  .then(function (d) { STORE = d.store; PRODUCTS = d.products; start(); })
+  .catch(function () { document.getElementById("grid").innerHTML = '<p class="empty">Data produk gagal dimuat. Pastikan products.json ada di repository dan buka lewat alamat GitHub Pages.</p>'; });
 </script>
 </body>
 </html>
