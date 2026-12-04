@@ -83,44 +83,47 @@
     },
     {
       "id": 4,
-      "name": "Pantofel Kerja",
+      "name": "converse chuck 70s",
       "cat": "Formal",
-      "type": "formal",
-      "u": "#4A2F23",
-      "s": "#1E1410",
-      "price": 599000,
+      "type": "sneaker",
+      "u": "#4a2f23",
+      "s": "#1e1410",
+      "price": 1.5,
       "sizes": {
         "40": 2,
         "41": 3,
         "42": 3,
         "43": 2,
         "44": 0
-      }
+      },
+      "image": "images/p1796362041442.jpg",
+      "oldPrice": 798000
     },
     {
       "id": 5,
-      "name": "Oxford Klasik",
+      "name": "Sepatu Sneaker Speedcat OG Unisex",
       "cat": "Formal",
-      "type": "formal",
-      "u": "#1B1B1F",
-      "s": "#0B0B0D",
-      "price": 649000,
-      "oldPrice": 729000,
+      "type": "sneaker",
+      "u": "#1b1b1f",
+      "s": "#0b0b0d",
+      "price": 1.899,
+      "oldPrice": 999000,
       "sizes": {
         "40": 1,
         "41": 2,
         "42": 2,
         "43": 1
-      }
+      },
+      "image": "images/p1796362331239.jpg"
     },
     {
       "id": 6,
-      "name": "Sandal Pantai",
-      "cat": "Sandal",
-      "type": "sandal",
-      "u": "#F28C28",
-      "s": "#14213D",
-      "price": 149000,
+      "name": "NB 503",
+      "cat": "sneakers",
+      "type": "sneaker",
+      "u": "#f28c28",
+      "s": "#14213d",
+      "price": 1800000,
       "sizes": {
         "36": 5,
         "37": 5,
@@ -129,16 +132,17 @@
         "40": 3,
         "41": 3,
         "42": 2
-      }
+      },
+      "image": "images/p1796362754580.jpg"
     },
     {
       "id": 7,
-      "name": "Sandal Santai",
-      "cat": "Sandal",
-      "type": "sandal",
-      "u": "#2E9C7C",
-      "s": "#E8E2D0",
-      "price": 169000,
+      "name": "Nike Air Max Plus",
+      "cat": "Sneakers",
+      "type": "sneaker",
+      "u": "#2e9c7c",
+      "s": "#e8e2d0",
+      "price": 3.49752,
       "sizes": {
         "36": 2,
         "37": 3,
@@ -146,7 +150,8 @@
         "39": 3,
         "40": 4,
         "41": 2
-      }
+      },
+      "image": "images/p1796363037705.jpg"
     }
   ]
 }
