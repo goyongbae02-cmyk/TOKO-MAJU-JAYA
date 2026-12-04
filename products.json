@@ -59,8 +59,7 @@
         "42": 3,
         "43": 2
       },
-      "image": "images/p1796361514463.jpg",
-      "oldPrice": 1197000
+      "image": "images/p1796361514463.jpg"
     },
     {
       "id": 3,
@@ -96,8 +95,7 @@
         "43": 2,
         "44": 0
       },
-      "image": "images/p1796362041442.jpg",
-      "oldPrice": 798000
+      "image": "images/p1796362041442.jpg"
     },
     {
       "id": 5,
@@ -107,7 +105,7 @@
       "u": "#1b1b1f",
       "s": "#0b0b0d",
       "price": 1.899,
-      "oldPrice": 999000,
+      "oldPrice": 2,
       "sizes": {
         "40": 1,
         "41": 2,
