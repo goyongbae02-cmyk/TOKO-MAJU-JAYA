@@ -64,12 +64,12 @@
     },
     {
       "id": 3,
-      "name": "Senja Hitam",
+      "name": "Air Jordan 1 Low",
       "cat": "Sneakers",
       "type": "sneaker",
-      "u": "#252B3A",
-      "s": "#E94F37",
-      "price": 429000,
+      "u": "#252b3a",
+      "s": "#e94f37",
+      "price": 1999999,
       "sizes": {
         "40": 4,
         "41": 4,
@@ -77,7 +77,9 @@
         "43": 3,
         "44": 2,
         "45": 1
-      }
+      },
+      "image": "images/p1796361822407.jpg",
+      "oldPrice": 2500000
     },
     {
       "id": 4,
