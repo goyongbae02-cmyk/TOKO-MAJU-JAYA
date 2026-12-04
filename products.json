@@ -45,12 +45,12 @@
     },
     {
       "id": 2,
-      "name": "Kota Putih",
+      "name": "Vans authentic",
       "cat": "Sneakers",
       "type": "sneaker",
-      "u": "#F4F4F4",
-      "s": "#9AA7C4",
-      "price": 389000,
+      "u": "#f4f4f4",
+      "s": "#9aa7c4",
+      "price": 899000,
       "sizes": {
         "38": 2,
         "39": 6,
@@ -58,7 +58,9 @@
         "41": 3,
         "42": 3,
         "43": 2
-      }
+      },
+      "image": "images/p1796361514463.jpg",
+      "oldPrice": 1197000
     },
     {
       "id": 3,
