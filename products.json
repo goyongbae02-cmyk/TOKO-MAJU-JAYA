@@ -26,13 +26,13 @@
   "products": [
     {
       "id": 1,
-      "name": "Lari Pagi",
+      "name": "adidas adizero EVO SL",
       "cat": "Sneakers",
       "type": "sneaker",
       "u": "#2f5bff",
       "s": "#14213d",
-      "price": 459000,
-      "oldPrice": 549000,
+      "price": 1000000,
+      "oldPrice": 1500000,
       "sizes": {
         "39": 5,
         "40": 3,
