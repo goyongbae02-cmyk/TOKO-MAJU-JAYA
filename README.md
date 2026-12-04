@@ -1,4 +1,4 @@
-# Telapak — Website Toko Sepatu
+# Maju Jaya — Website Toko Sepatu
 
 Website toko sepatu statis (HTML, CSS, JavaScript murni, tanpa library). Tidak perlu build atau server.
 
