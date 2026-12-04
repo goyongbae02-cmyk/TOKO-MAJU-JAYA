@@ -1,13 +1,13 @@
 {
   "store": {
     "name": "Telapak",
-    "whatsapp": "6281234567890",
+    "whatsapp": "6285758228077",
     "freeShippingMin": 500000,
     "shippingFee": 20000,
     "payments": {
       "transfer": {
         "label": "Transfer Bank",
-        "info": "Transfer ke BCA 1234567890 a.n. Telapak Sepatu."
+        "info": "Transfer ke BCA 1234567890 a.n. Maju jaya"
       },
       "qris": {
         "label": "QRIS",
@@ -15,7 +15,7 @@
       },
       "ewallet": {
         "label": "E-Wallet (DANA/OVO/GoPay)",
-        "info": "Bayar ke 0812-3456-7890 a.n. Telapak Sepatu."
+        "info": "Bayar ke 0857-5822-8077 a.n. Maju jaya."
       },
       "cod": {
         "label": "Bayar di Tempat (COD)",
