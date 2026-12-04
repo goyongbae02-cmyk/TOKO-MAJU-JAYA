@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telapak — Toko Sepatu Online</title>
+<meta name="description" content="Beli sneakers, sepatu formal, dan sandal. Pilih ukuran, masukkan keranjang, bayar mudah.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="sneaker" viewBox="0 0 200 100"><path d="M10 72C10 52 30 47 50 42L68 22C80 14 96 26 106 37C132 41 172 46 190 62L192 74H10Z" fill="var(--u)"/><path d="M68 22C80 14 96 26 106 37L84 42Z" fill="#fff" opacity=".28"/><path d="M80 36l8 8M92 40l8 8M104 44l8 8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="6" y="70" width="188" height="16" rx="8" fill="var(--s)"/></symbol>
+<symbol id="formal" viewBox="0 0 200 100"><path d="M14 74C14 56 30 50 56 46C74 42 84 30 96 30C116 32 126 48 150 54C176 58 194 64 194 74Z" fill="var(--u)"/><path d="M96 30C116 32 126 48 150 54L100 50Z" fill="#fff" opacity=".2"/><rect x="10" y="72" width="184" height="9" rx="4" fill="var(--s)"/><rect x="40" y="80" width="30" height="7" rx="2" fill="var(--s)"/></symbol>
+<symbol id="sandal" viewBox="0 0 200 100"><path d="M12 78C12 66 30 62 60 62H150C180 62 192 70 192 78C192 86 180 88 150 88H60C30 88 12 90 12 78Z" fill="var(--s)"/><path d="M70 64C80 36 112 36 124 64Z" fill="var(--u)"/><path d="M52 66C58 52 68 50 76 50" stroke="var(--u)" stroke-width="9" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="logo">Telapak</div>
+    <button class="cartbtn" id="openCart">Keranjang (<span id="count">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <h1>Pilih sepatu, pilih ukuran, langsung bayar.</h1>
+    <p>Stok tiap ukuran tampil real-time di setiap produk.</p>
+  </section>
+
+  <section id="produk">
+    <div class="bar">
+      <h2>Daftar sepatu</h2>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Cari sepatu…" aria-label="Cari sepatu">
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+
+<footer><div class="wrap">© 2026 Telapak. Semua hak dilindungi.</div></footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<aside class="drawer" id="drawer" aria-label="Keranjang belanja" aria-hidden="true">
+  <header><h2>Keranjang</h2><button class="chip" id="closeCart">Tutup</button></header>
+  <div class="items" id="items"></div>
+  <div class="total"><span>Subtotal</span><span id="subtotal">Rp0</span></div>
+  <button class="cta" id="checkoutBtn">Lanjut ke pembayaran</button>
+</aside>
+
+<dialog id="co" aria-labelledby="coTitle">
+  <div id="coBody"></div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
