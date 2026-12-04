@@ -29,8 +29,8 @@
       "name": "Lari Pagi",
       "cat": "Sneakers",
       "type": "sneaker",
-      "u": "#2F5BFF",
-      "s": "#14213D",
+      "u": "#2f5bff",
+      "s": "#14213d",
       "price": 459000,
       "oldPrice": 549000,
       "sizes": {
@@ -40,7 +40,8 @@
         "42": 2,
         "43": 0,
         "44": 1
-      }
+      },
+      "image": "images/p1796356820798.jpg"
     },
     {
       "id": 2,
